@@ -1,31 +1,275 @@
-html {
-  font-size: 14px;
+
+/* ========================================
+   WITCHERWORLD — GLOBAL THEME
+======================================== */
+
+:root {
+    --witcher-bg: #101112;
+    --witcher-bg-light: #191b1d;
+    --witcher-card: #202326;
+    --witcher-gold: #d6a83f;
+    --witcher-gold-light: #f0cb70;
+    --witcher-text: #e8e5dc;
+    --witcher-muted: #aaa69b;
+    --witcher-border: #51452e;
 }
 
-@media (min-width: 768px) {
-  html {
+html {
     font-size: 16px;
-  }
+    min-height: 100%;
+    position: relative;
 }
 
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+body.witcher-body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--witcher-bg) !important;
+    color: var(--witcher-text);
+    font-family: Georgia, "Times New Roman", serif;
 }
 
-html {
-  position: relative;
-  min-height: 100%;
+/* ========================================
+   NAVIGATION
+======================================== */
+
+.witcher-navbar {
+    background: #111315 !important;
+    border-bottom: 1px solid var(--witcher-border);
+    padding: 15px 0;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
 }
 
-body {
-  margin-bottom: 60px;
+.witcher-logo {
+    color: var(--witcher-gold) !important;
+    font-size: 23px;
+    font-weight: bold;
+    letter-spacing: 2px;
 }
 
-.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
-  color: var(--bs-secondary-color);
-  text-align: end;
+.logo-symbol {
+    color: var(--witcher-gold-light);
+    margin-right: 6px;
 }
 
-.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
-  text-align: start;
+.logo-accent {
+    color: var(--witcher-text);
 }
+
+.witcher-nav-link {
+    color: #d1cec5 !important;
+    font-size: 15px;
+    margin: 0 8px;
+    transition: 0.3s;
+}
+
+    .witcher-nav-link:hover {
+        color: var(--witcher-gold-light) !important;
+    }
+
+.witcher-toggler {
+    border: 1px solid var(--witcher-gold);
+}
+
+    .witcher-toggler .navbar-toggler-icon {
+        filter: invert(78%) sepia(48%) saturate(600%) hue-rotate(5deg) brightness(100%);
+    }
+
+.witcher-login-btn {
+    color: var(--witcher-gold) !important;
+    border: 1px solid var(--witcher-gold);
+    padding: 7px 22px;
+    transition: 0.3s;
+}
+
+    .witcher-login-btn:hover {
+        background: var(--witcher-gold);
+        color: #111 !important;
+    }
+
+/* ========================================
+   MAIN CONTENT
+======================================== */
+
+main {
+    flex: 1;
+    width: 100%;
+}
+
+h1, h2, h3, h4, h5 {
+    color: var(--witcher-gold-light);
+}
+
+p {
+    color: var(--witcher-text);
+}
+
+/* ========================================
+   CHARACTER CARDS
+======================================== */
+
+.card {
+    background: var(--witcher-card) !important;
+    color: var(--witcher-text) !important;
+    border: 1px solid var(--witcher-border) !important;
+    border-radius: 7px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+    .card:hover {
+        transform: translateY(-7px);
+        box-shadow: 0 10px 25px rgba(214, 168, 63, 0.16);
+    }
+
+.card-img-top {
+    width: 100%;
+    object-fit: cover;
+}
+
+.card-title {
+    color: var(--witcher-gold) !important;
+    font-weight: bold;
+}
+
+.card-text {
+    color: #d0cdc5 !important;
+}
+
+.text-secondary {
+    color: var(--witcher-muted) !important;
+}
+
+/* ========================================
+   BUTTONS
+======================================== */
+
+.btn-outline-warning {
+    color: var(--witcher-gold) !important;
+    border-color: var(--witcher-gold) !important;
+}
+
+    .btn-outline-warning:hover {
+        background: var(--witcher-gold) !important;
+        color: #111 !important;
+    }
+
+.btn-warning {
+    background: var(--witcher-gold) !important;
+    border-color: var(--witcher-gold) !important;
+    color: #111 !important;
+}
+
+/* ========================================
+   FORMS
+======================================== */
+
+.form-control,
+.form-select {
+    background: #202326;
+    border: 1px solid var(--witcher-border);
+    color: var(--witcher-text);
+}
+
+    .form-control:focus,
+    .form-select:focus {
+        background: #25282b;
+        border-color: var(--witcher-gold);
+        color: white;
+        box-shadow: 0 0 0 0.2rem rgba(214, 168, 63, 0.2);
+    }
+
+    .form-control::placeholder {
+        color: #999;
+    }
+
+/* ========================================
+   FOOTER
+======================================== */
+
+.witcher-footer {
+    background: #111315;
+    border-top: 1px solid var(--witcher-border);
+    padding: 30px 0 15px;
+    margin-top: 60px;
+}
+
+.footer-logo {
+    color: var(--witcher-gold);
+    font-size: 20px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.footer-description {
+    color: var(--witcher-muted);
+    margin-top: 10px;
+}
+
+.footer-line {
+    width: 100px;
+    height: 2px;
+    background: var(--witcher-gold);
+    margin: 15px auto;
+}
+
+.footer-copyright {
+    color: #858178;
+    font-size: 13px;
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 991px) {
+    .witcher-navbar .navbar-nav {
+        padding-top: 15px;
+    }
+
+    .witcher-nav-link {
+        padding: 10px 0;
+    }
+
+    .witcher-login-btn {
+        display: inline-block;
+        margin-top: 10px;
+    }
+}
+
+@media (max-width: 576px) {
+    .witcher-logo {
+        font-size: 19px;
+    }
+
+    .witcher-footer {
+        padding: 25px 0 10px;
+    }
+}
+/* Результат расчёта оружия */
+div.witcher-result {
+    background-color: #151515 !important;
+    border: 1px solid #c9a44c !important;
+    border-radius: 6px;
+    padding: 20px;
+    margin-top: 20px;
+    color: #f0c75e !important;
+}
+
+    div.witcher-result h4 {
+        color: #f0c75e !important;
+        margin-bottom: 12px;
+    }
+
+    div.witcher-result h2 {
+        color: #ffffff !important;
+        font-size: 32px;
+        font-weight: bold;
+    }
+
+    div.witcher-result p {
+        color: #c9b98b !important;
+        margin-bottom: 0;
+    }

@@ -1,0 +1,85 @@
+﻿@model WitcherWorld.ViewModels.WeaponCalculatorViewModel
+
+@{
+    ViewData["Title"] = "Расчёт эффективности оружия";
+}
+
+<div class="container mt-5">
+    <h1 class="text-center mb-4">⚔️ Расчёт эффективности оружия</h1>
+
+    <p class="text-center text-muted mb-4">
+        Выбери оружие и монстра, чтобы узнать наносимый урон.
+    </p>
+
+    <div class="card shadow p-4 mx-auto" style="max-width: 650px;">
+        <form asp-controller="WeaponCalculator"
+              asp-action="Index"
+              method="post">
+
+            @Html.AntiForgeryToken()
+
+            <div asp-validation-summary="All"
+                 class="text-danger mb-3">
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="SelectedWeaponId"
+                       class="form-label">
+                    Выбери оружие
+                </label>
+
+                <select asp-for="SelectedWeaponId"
+                        class="form-select">
+                    <option value="">-- Выбрать оружие --</option>
+
+                    @foreach (var weapon in Model.Weapons)
+                    {
+                        <option value="@weapon.Id">
+                            @weapon.Name — @weapon.WeaponType
+                            (Урон: @weapon.Damage)
+                        </option>
+                    }
+                </select>
+            </div>
+
+            <div class="mb-4">
+                <label asp-for="SelectedMonsterId"
+                       class="form-label">
+                    Выбери монстра
+                </label>
+
+                <select asp-for="SelectedMonsterId"
+                        class="form-select">
+                    <option value="">-- Выбрать монстра --</option>
+
+                    @foreach (var monster in Model.Monsters)
+                    {
+                        <option value="@monster.Id">
+                            @monster.Name
+                            (Уровень: @monster.RecommendedLevel)
+                        </option>
+                    }
+                </select>
+            </div>
+
+            <button type="submit" class="btn btn-danger w-100">
+                Рассчитать урон
+            </button>
+        </form>
+
+        @if (Model.CalculatedDamage.HasValue)
+        {
+            <div class="witcher-result mt-4 text-center">
+                <h4>Результат расчёта</h4>
+
+                <h2 class="fw-bold">
+                    @Model.CalculatedDamage.Value
+                </h2>
+
+                <p class="mb-0">
+                    Ожидаемый урон выбранного оружия.
+                </p>
+            </div>
+        }
+    </div>
+</div>

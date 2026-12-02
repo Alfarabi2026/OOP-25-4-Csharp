@@ -1,3 +1,8 @@
+using WitcherWorld.Infrastructure.Email;
+using WitcherWorld.Application.Factories;
+using WitcherWorld.Application.Interfaces.Factories;
+using WitcherWorld.Application.Interfaces.Strategies;
+using WitcherWorld.Application.Strategies;
 using Microsoft.EntityFrameworkCore;
 using WitcherWorld.Application.Interfaces.Repositories;
 using WitcherWorld.Application.Interfaces.Services;
@@ -6,6 +11,11 @@ using WitcherWorld.Infrastructure.Data;
 using WitcherWorld.Infrastructure.Data.Seed;
 using WitcherWorld.Infrastructure.Repositories;
 var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.Configure<EmailSettings>(
+    builder.Configuration.GetSection("EmailSettings"));
+
+builder.Services.AddScoped<IEmailSender, EmailSender>();
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
@@ -22,11 +32,28 @@ builder.Services.AddSession(options =>
 // Repositories
 builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<ICharacterRepository, CharacterRepository>();
+builder.Services.AddScoped<IWeaponRepository, WeaponRepository>();
+builder.Services.AddScoped<IMonsterRepository, MonsterRepository>();
+builder.Services.AddScoped<IPasswordResetTokenRepository, PasswordResetTokenRepository>();
 
 
 // Services
 builder.Services.AddScoped<IUserService, UserService>();
 builder.Services.AddScoped<ICharacterService, CharacterService>();
+builder.Services.AddScoped<IWeaponService, WeaponService>();
+builder.Services.AddScoped<IPasswordResetService, PasswordResetService>();
+// Strategy Pattern
+builder.Services.AddScoped<IWeaponEffectivenessStrategy, SilverWeaponStrategy>();
+builder.Services.AddScoped<IWeaponEffectivenessStrategy, SteelWeaponStrategy>();
+builder.Services.AddScoped<IWeaponEffectivenessStrategy, DefaultWeaponStrategy>();
+
+// Factory Pattern
+builder.Services.AddScoped<
+    IWeaponEffectivenessStrategyFactory,
+    WeaponEffectivenessStrategyFactory>();
+
+// Weapon Effectiveness Service
+builder.Services.AddScoped<WeaponEffectivenessService>();
 
 var connectionString = builder.Configuration
     .GetConnectionString("DefaultConnection");

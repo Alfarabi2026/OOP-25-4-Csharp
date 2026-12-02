@@ -1,0 +1,171 @@
+﻿@model WitcherWorld.ViewModels.CharacterCatalogViewModel
+
+@{
+    ViewData["Title"] = "Персонажи";
+}
+
+<div class="container py-5">
+
+    <div class="text-center mb-5">
+        <h1 class="display-4 fw-bold text-warning">
+            Персонажи Ведьмака 3
+        </h1>
+
+        <p class="lead text-light">
+            Познакомься с героями мира The Witcher 3: Wild Hunt
+        </p>
+
+        <div class="mx-auto bg-warning"
+             style="height: 3px; width: 100px;">
+        </div>
+    </div>
+
+    <!-- Поиск и фильтры -->
+    <form asp-controller="Characters"
+          asp-action="Index"
+          method="get"
+          class="bg-dark border border-secondary rounded p-4 mb-5">
+
+        <div class="row g-3">
+
+            <div class="col-12 col-md-4">
+                <label for="search" class="form-label text-warning">
+                    Поиск персонажа
+                </label>
+
+                <input type="text"
+                       id="search"
+                       name="search"
+                       value="@Model.Search"
+                       class="form-control bg-secondary text-light border-secondary"
+                       placeholder="Например, Геральт..." />
+            </div>
+
+            <div class="col-12 col-md-3">
+                <label for="race" class="form-label text-warning">
+                    Раса
+                </label>
+
+                <select id="race"
+                        name="race"
+                        class="form-select bg-secondary text-light border-secondary">
+
+                    <option value="">Все расы</option>
+
+                    @foreach (var race in Model.Races)
+                    {
+                        <option value="@race"
+                                selected="@(Model.Race == race)">
+                            @race
+                        </option>
+                    }
+                </select>
+            </div>
+
+            <div class="col-12 col-md-3">
+                <label for="affiliation" class="form-label text-warning">
+                    Фракция
+                </label>
+
+                <select id="affiliation"
+                        name="affiliation"
+                        class="form-select bg-secondary text-light border-secondary">
+
+                    <option value="">Все фракции</option>
+
+                    @foreach (var affiliation in Model.Affiliations)
+                    {
+                        <option value="@affiliation"
+                                selected="@(Model.Affiliation == affiliation)">
+                            @affiliation
+                        </option>
+                    }
+                </select>
+            </div>
+
+            <div class="col-12 col-md-2 d-flex align-items-end">
+                <button type="submit"
+                        class="btn btn-outline-warning w-100">
+                    Найти
+                </button>
+            </div>
+
+        </div>
+
+        <div class="mt-3">
+            <a asp-controller="Characters"
+               asp-action="Index"
+               class="text-warning text-decoration-none">
+                Сбросить фильтры
+            </a>
+        </div>
+
+    </form>
+
+    <!-- Список персонажей -->
+    <div class="row g-4">
+
+        @if (Model.Characters.Any())
+        {
+            @foreach (var character in Model.Characters)
+            {
+                <div class="col-12 col-sm-6 col-lg-4 col-xl-3">
+
+                    <div class="card h-100 bg-dark text-light border-secondary shadow">
+
+                        @if (!string.IsNullOrEmpty(character.ImageUrl))
+                        {
+                            <img src="@character.ImageUrl"
+                                 class="card-img-top"
+                                 alt="@character.Name"
+                                 style="height: 300px; object-fit: cover;" />
+                        }
+
+                        <div class="card-body d-flex flex-column">
+
+                            <h5 class="card-title text-warning">
+                                @character.Name
+                            </h5>
+
+                            @if (!string.IsNullOrEmpty(character.Title))
+                            {
+                                <p class="text-secondary">
+                                    @character.Title
+                                </p>
+                            }
+
+                            <p class="card-text">
+                                @character.Description
+                            </p>
+
+                            <div class="mt-auto">
+                                <a asp-controller="Characters"
+                                   asp-action="Details"
+                                   asp-route-id="@character.Id"
+                                   class="btn btn-outline-warning w-100">
+                                    Подробнее
+                                </a>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            }
+        }
+        else
+        {
+            <div class="col-12 text-center">
+                <h4 class="text-light">
+                    Персонажи не найдены.
+                </h4>
+
+                <p class="text-secondary">
+                    Попробуй изменить параметры поиска.
+                </p>
+            </div>
+        }
+
+    </div>
+
+</div>

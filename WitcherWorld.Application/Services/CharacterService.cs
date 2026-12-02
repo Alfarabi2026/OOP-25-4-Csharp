@@ -17,4 +17,19 @@ public class CharacterService : ICharacterService
     {
         return await _characterRepository.GetAllAsync();
     }
+
+    public async Task<Character?> GetByIdAsync(int id)
+    {
+        return await _characterRepository.GetByIdAsync(id);
+    }
+    public async Task<IReadOnlyList<Character>> GetFilteredAsync(
+        string? search,
+        string? race,
+        string? affiliation)
+    {
+        return await _characterRepository.GetFilteredAsync(
+            search,
+            race,
+            affiliation);
+    }
 }

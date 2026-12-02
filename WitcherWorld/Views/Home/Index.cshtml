@@ -7,85 +7,185 @@
 <style>
     .witcher-home {
         color: #e8e3d8;
+        overflow-x: hidden;
     }
 
+    /* Главный баннер */
     .hero {
-        min-height: 420px;
+        min-height: 480px;
         display: flex;
         align-items: center;
-        padding: 60px 40px;
-        background: linear-gradient(90deg, rgba(0,0,0,.92), rgba(0,0,0,.35)), url('/images/witcher-bg.jpg') center/cover;
-        border-radius: 8px;
-        margin-bottom: 45px;
+        padding: 60px;
+        position: relative;
+        overflow: hidden;
+        border-bottom: 1px solid #51452e;
+        background:
+            linear-gradient(90deg,
+                rgba(8, 9, 10, .98) 0%,
+                rgba(8, 9, 10, .85) 45%,
+                rgba(8, 9, 10, .35) 100%),
+            radial-gradient(ellipse at 80% 40%,
+                #51452e 0%,
+                #242323 35%,
+                #101112 75%);
     }
 
-        .hero h1 {
-            font-size: clamp(2.5rem, 6vw, 4.5rem);
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 3px;
-        }
+    .hero-content {
+        position: relative;
+        z-index: 2;
+        max-width: 700px;
+    }
 
-        .hero p {
-            max-width: 600px;
-            color: #c8c1b5;
-            font-size: 1.1rem;
-        }
+    .hero-subtitle {
+        color: #d6a83f;
+        text-transform: uppercase;
+        letter-spacing: 5px;
+        font-size: .9rem;
+        margin-bottom: 15px;
+    }
+
+    .hero h1 {
+        color: #f0cb70;
+        font-size: clamp(2.8rem, 6vw, 5.5rem);
+        font-weight: bold;
+        text-transform: uppercase;
+        letter-spacing: 4px;
+        margin-bottom: 20px;
+        text-shadow: 0 4px 20px rgba(0, 0, 0, .8);
+    }
+
+    .hero p {
+        max-width: 600px;
+        color: #d0cdc5;
+        font-size: 1.1rem;
+        line-height: 1.8;
+        margin-bottom: 30px;
+    }
+
+    .hero-button {
+        display: inline-block;
+        padding: 13px 30px;
+        color: #111 !important;
+        background: #d6a83f;
+        border: 1px solid #f0cb70;
+        border-radius: 4px;
+        text-decoration: none;
+        font-weight: bold;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        transition: .3s;
+    }
+
+    .hero-button:hover {
+        background: #f0cb70;
+        transform: translateY(-3px);
+        box-shadow: 0 5px 20px rgba(214, 168, 63, .25);
+    }
+
+    /* Раздел персонажей */
+    .characters-section {
+        padding-top: 45px;
+        padding-bottom: 50px;
+    }
 
     .section-title {
+        color: #f0cb70;
         text-transform: uppercase;
-        letter-spacing: 2px;
-        border-bottom: 2px solid #9b2525;
-        padding-bottom: 12px;
-        margin-bottom: 25px;
+        letter-spacing: 3px;
+        border-bottom: 1px solid #51452e;
+        padding-bottom: 15px;
+        margin-bottom: 30px;
     }
 
     .character-card {
         height: 100%;
-        background: #171717;
-        border: 1px solid #393939;
-        border-radius: 8px;
+        background: #191b1d;
+        border: 1px solid #39352b;
+        border-radius: 7px;
         overflow: hidden;
-        transition: transform .2s, border-color .2s;
+        transition: transform .3s, border-color .3s, box-shadow .3s;
     }
 
-        .character-card:hover {
-            transform: translateY(-5px);
-            border-color: #a52a2a;
-        }
+    .character-card:hover {
+        transform: translateY(-7px);
+        border-color: #d6a83f;
+        box-shadow: 0 10px 25px rgba(214, 168, 63, .12);
+    }
 
     .character-image {
         width: 100%;
-        height: 260px;
-        object-fit: cover;
-        background: #292929;
+        height: 280px;
+        object-fit: contain;
+        background: #202326;
+        display: block;
     }
 
     .character-body {
         padding: 20px;
     }
 
-        .character-body h3 {
-            color: #d7b56d;
-            font-size: 1.3rem;
-        }
+    .character-body h3 {
+        color: #d6a83f;
+        font-size: 1.25rem;
+        font-weight: bold;
+        margin-bottom: 10px;
+    }
 
-        .character-body p {
-            color: #aaa;
-        }
+    .character-title {
+        color: #f0cb70;
+        font-size: .9rem;
+    }
+
+    .character-body p {
+        color: #bcb8ae;
+        line-height: 1.6;
+        margin-top: 12px;
+    }
+
+    .character-link {
+        color: #d6a83f;
+        text-decoration: none;
+        font-size: .9rem;
+    }
+
+    .character-link:hover {
+        color: #f0cb70;
+    }
 
     .empty-message {
         color: #aaa;
         padding: 25px;
-        background: #171717;
+        background: #191b1d;
+        border: 1px solid #39352b;
         border-radius: 8px;
+    }
+
+    @@media (max-width: 768px)  {
+        .hero {
+            min-height: 380px;
+            padding: 35px 25px;
+        }
+
+        .hero h1 {
+            letter-spacing: 2px;
+        }
+
+        .character-image {
+            height: 260px;
+        }
     }
 </style>
 
 <div class="witcher-home">
 
+    <!-- Главный экран -->
     <section class="hero">
-        <div>
+        <div class="hero-content">
+
+            <div class="hero-subtitle">
+                Добро пожаловать на Континент
+            </div>
+
             <h1>Witcher World</h1>
 
             <p>
@@ -94,23 +194,30 @@
                 оружие, доспехи и легендарные задания.
             </p>
 
-            <a asp-controller="Home"
+            <a asp-controller="Characters"
                asp-action="Index"
-               class="btn btn-danger btn-lg">
-                Исследовать мир
+               class="hero-button">
+                Исследовать мир →
             </a>
+
         </div>
     </section>
 
-    <section class="mb-5">
-        <h2 class="section-title">Персонажи</h2>
+    <!-- Персонажи -->
+    <section class="characters-section container">
+
+        <h2 class="section-title">
+            Главные персонажи
+        </h2>
 
         @if (Model.Characters.Count > 0)
         {
             <div class="row g-4">
+
                 @foreach (var character in Model.Characters)
                 {
-                    <div class="col-md-6 col-lg-3">
+                    <div class="col-12 col-sm-6 col-lg-3">
+
                         <article class="character-card">
 
                             @if (!string.IsNullOrWhiteSpace(character.ImageUrl))
@@ -130,21 +237,32 @@
                             }
 
                             <div class="character-body">
+
                                 <h3>@character.Name</h3>
 
                                 @if (!string.IsNullOrWhiteSpace(character.Title))
                                 {
-                                    <strong>@character.Title</strong>
+                                    <div class="character-title">
+                                        @character.Title
+                                    </div>
                                 }
 
-                                <p class="mt-2">
+                                <p>
                                     @character.Description
                                 </p>
-                            </div>
 
+                                <a asp-controller="Characters"
+                                   asp-action="Index"
+                                   class="character-link">
+                                    Все персонажи →
+                                </a>
+
+                            </div>
                         </article>
+
                     </div>
                 }
+
             </div>
         }
         else
@@ -153,6 +271,7 @@
                 Персонажи пока не добавлены.
             </div>
         }
+
     </section>
 
 </div>

@@ -1,4 +1,5 @@
-﻿@model WitcherWorld.Application.DTOs.LoginUserDto
+﻿```cshtml
+@model WitcherWorld.Application.DTOs.LoginUserDto
 
 @{
     ViewData["Title"] = "Вход";
@@ -15,62 +16,74 @@
           rel="stylesheet" />
 
     <style>
-            body {
-                background: linear-gradient(rgba(0,0,0,.85), rgba(0,0,0,.9)), url('/images/witcher-bg.jpg') center/cover fixed;
-                background-color: #151515;
-                color: #eee;
-                min-height: 100vh;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                font-family: Georgia, serif;
-            }
+        body {
+            background: linear-gradient(rgba(0,0,0,.85), rgba(0,0,0,.9)), url('/images/witcher-bg.jpg') center/cover fixed;
+            background-color: #151515;
+            color: #eee;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: Georgia, serif;
+        }
 
-            .login-box {
-                width: 100%;
-                max-width: 430px;
-                padding: 35px;
-                background: rgba(20,20,20,.95);
-                border: 1px solid #8b2525;
-                box-shadow: 0 0 30px rgba(0,0,0,.8);
-            }
+        .login-box {
+            width: 100%;
+            max-width: 430px;
+            padding: 35px;
+            background: rgba(20,20,20,.95);
+            border: 1px solid #8b2525;
+            box-shadow: 0 0 30px rgba(0,0,0,.8);
+        }
 
-            h1 {
-                color: #c9a45c;
-                text-align: center;
-                margin-bottom: 25px;
-            }
+        h1 {
+            color: #c9a45c;
+            text-align: center;
+            margin-bottom: 25px;
+        }
 
-            .form-control {
-                background: #292929;
-                color: white;
-                border: 1px solid #555;
-                margin-bottom: 18px;
-            }
+        .form-control {
+            background: #292929;
+            color: white;
+            border: 1px solid #555;
+            margin-bottom: 18px;
+        }
 
-                .form-control:focus {
-                    background: #333;
-                    color: white;
-                    border-color: #c9a45c;
-                    box-shadow: none;
-                }
+        .form-control:focus {
+            background: #333;
+            color: white;
+            border-color: #c9a45c;
+            box-shadow: none;
+        }
 
-            .btn-witcher {
-                background: #8b2525;
-                color: white;
-                width: 100%;
-                border: none;
-                padding: 12px;
-            }
+        .btn-witcher {
+            background: #8b2525;
+            color: white;
+            width: 100%;
+            border: none;
+            padding: 12px;
+        }
 
-                .btn-witcher:hover {
-                    background: #b83232;
-                    color: white;
-                }
+        .btn-witcher:hover {
+            background: #b83232;
+            color: white;
+        }
 
-            a {
-                color: #c9a45c;
-            }
+        a {
+            color: #c9a45c;
+        }
+
+        .forgot-password {
+            display: block;
+            text-align: center;
+            margin-top: 18px;
+            text-decoration: none;
+        }
+
+        .forgot-password:hover {
+            color: #e4c47c;
+            text-decoration: underline;
+        }
     </style>
 </head>
 <body>
@@ -91,16 +104,25 @@
         <form asp-controller="Account" asp-action="Login" method="post">
             @Html.AntiForgeryToken()
 
-            <input asp-for="Login" class="form-control"
+            <input asp-for="Login"
+                   class="form-control"
                    placeholder="Email или имя пользователя" />
 
-            <input asp-for="Password" type="password"
-                   class="form-control" placeholder="Пароль" />
+            <input asp-for="Password"
+                   type="password"
+                   class="form-control"
+                   placeholder="Пароль" />
 
             <button type="submit" class="btn btn-witcher">
                 Войти
             </button>
         </form>
+
+        <a asp-controller="PasswordReset"
+           asp-action="ForgotPassword"
+           class="forgot-password">
+            Забыли пароль?
+        </a>
 
         <p class="text-center mt-4">
             Нет аккаунта?
@@ -111,3 +133,4 @@
     </div>
 </body>
 </html>
+```

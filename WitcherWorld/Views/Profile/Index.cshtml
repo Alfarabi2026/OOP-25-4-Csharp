@@ -1,0 +1,49 @@
+﻿@{
+    ViewData["Title"] = "Личный кабинет";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-7 col-lg-6">
+            <div class="card bg-dark text-light border-warning shadow-lg">
+                <div class="card-body p-4">
+                    <h2 class="text-warning text-center mb-4">
+                        ⚔ Личный кабинет
+                    </h2>
+
+                    <div class="text-center mb-4">
+                        <h4>@ViewBag.Username</h4>
+                        <p class="text-secondary">
+                            Добро пожаловать в мир Ведьмака!
+                        </p>
+                    </div>
+
+                    <hr class="border-warning" />
+
+                    <p>
+                        <strong>Имя пользователя:</strong>
+                        @ViewBag.Username
+                    </p>
+
+                    <p>
+                        <strong>ID пользователя:</strong>
+                        @ViewBag.UserId
+                    </p>
+
+                    <p>
+                        <strong>Роль:</strong>
+                        @ViewBag.Role
+                    </p>
+
+                    <div class="text-center mt-4">
+                        <a asp-controller="Home"
+                           asp-action="Index"
+                           class="btn btn-outline-warning">
+                            На главную
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
